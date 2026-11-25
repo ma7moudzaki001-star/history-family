@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسرة الجمعية التاريخية | كلية الآداب - جامعة المنصورة</title>
+<meta name="description" content="الموقع الرسمي لأسرة الجمعية التاريخية بكلية الآداب جامعة المنصورة: أنشطة، فعاليات، فريق العمل، وانضم إلينا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf6ee; --paper:#fffdf8; --ink:#2a2118; --muted:#6f6355;
+    --gold:#b8892f; --gold-2:#d9b25f; --brown:#5a3a1e; --deep:#2c1d10;
+    --line:#e6dcc8; --radius:16px;
+    --shadow:0 10px 30px rgba(60,40,15,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{width:min(1140px,92%);margin-inline:auto}
+  section{padding:84px 0}
+  .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.5px;font-size:.95rem}
+  h2.title{font-family:'Amiri','Cairo',serif;font-size:clamp(1.9rem,4vw,2.6rem);color:var(--brown);margin:6px 0 14px;line-height:1.4}
+  .lead{color:var(--muted);max-width:680px;font-size:1.05rem}
+  .divider{width:70px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--gold-2));margin:14px 0 26px}
+
+  /* NAV */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+  header.scrolled{background:rgba(255,253,248,.92);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:900;color:#fff;transition:.3s}
+  header.scrolled .brand{color:var(--brown)}
+  .logo{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-2));display:grid;place-items:center;color:var(--deep);font-family:'Amiri',serif;font-size:1.4rem;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .brand small{display:block;font-weight:400;font-size:.72rem;opacity:.85;line-height:1.2}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav a{color:#fff;font-weight:600;font-size:.98rem;position:relative;transition:.3s}
+  header.scrolled nav a{color:var(--ink)}
+  nav a::after{content:"";position:absolute;bottom:-4px;right:0;width:0;height:2px;background:var(--gold);transition:.3s}
+  nav a:hover::after{width:100%}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+  header.scrolled .burger{color:var(--brown)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;color:#fff;position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 20% 20%,rgba(217,178,95,.25),transparent 45%),
+      radial-gradient(circle at 85% 80%,rgba(184,137,47,.2),transparent 40%),
+      linear-gradient(135deg,#2c1d10 0%,#4a2f17 55%,#6b4522 100%);}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.07;
+    background-image:repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,#fff 0 2px,transparent 2px 22px)}
+  .hero .container{position:relative;padding-top:60px}
+  .badge{display:inline-block;padding:6px 18px;border:1px solid rgba(217,178,95,.6);color:var(--gold-2);border-radius:50px;font-size:.9rem;margin-bottom:18px;background:rgba(0,0,0,.15)}
+  .hero h1{font-family:'Amiri','Cairo',serif;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.3;margin-bottom:12px}
+  .hero h1 span{color:var(--gold-2)}
+  .hero p{max-width:640px;font-size:1.15rem;opacity:.92;margin-bottom:32px}
+  .btns{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-block;padding:13px 30px;border-radius:50px;font-weight:700;border:2px solid transparent;cursor:pointer;font-family:inherit;font-size:1rem;transition:.3s}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:var(--deep)}
+  .btn-gold:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(184,137,47,.45)}
+  .btn-line{border-color:rgba(255,255,255,.7);color:#fff}
+  .btn-line:hover{background:#fff;color:var(--deep)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px;max-width:820px}
+  .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:18px;text-align:center;backdrop-filter:blur(4px)}
+  .stat b{display:block;font-size:2rem;color:var(--gold-2);font-family:'Amiri',serif;line-height:1.2}
+  .stat span{font-size:.9rem;opacity:.9}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .about-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow);position:relative}
+  .about-card::before{content:"❝";position:absolute;top:-10px;right:24px;font-size:4rem;color:var(--gold-2);font-family:'Amiri',serif;line-height:1;background:var(--bg);padding:0 8px}
+  .about-card h3{color:var(--brown);margin-bottom:8px}
+  .pillars{display:grid;gap:14px;margin-top:24px}
+  .pillar{display:flex;gap:14px;align-items:flex-start}
+  .pillar i{font-style:normal;width:44px;height:44px;flex:none;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-2));display:grid;place-items:center;font-size:1.3rem}
+  .pillar h4{color:var(--brown);line-height:1.5}
+  .pillar p{color:var(--muted);font-size:.95rem;line-height:1.7}
+
+  /* ACTIVITIES */
+  .alt{background:var(--paper);border-block:1px solid var(--line)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:34px}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:.35s;position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-2));transform:scaleX(0);transition:.35s}
+  .card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+  .card:hover::after{transform:scaleX(1)}
+  .card .ic{font-size:2.2rem;margin-bottom:10px}
+  .card h3{color:var(--brown);margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.96rem}
+
+  /* TIMELINE */
+  .timeline{position:relative;margin-top:40px;padding-right:34px}
+  .timeline::before{content:"";position:absolute;right:9px;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold),var(--gold-2),transparent)}
+  .t-item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+  .t-item::before{content:"";position:absolute;right:-33px;top:26px;width:18px;height:18px;border-radius:50%;background:var(--gold);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--gold)}
+  .t-item time{color:var(--gold);font-weight:700;font-size:.9rem}
+  .t-item h3{color:var(--brown);margin:2px 0}
+  .t-item p{color:var(--muted);font-size:.96rem}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:34px}
+  .shot{aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;position:relative;display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;padding:14px;cursor:pointer;transition:.35s;
+    background:linear-gradient(135deg,var(--brown),var(--gold))}
+  .shot:nth-child(2n){background:linear-gradient(135deg,#3b2a18,#8a6a2c)}
+  .shot:nth-child(3n){background:linear-gradient(135deg,#6b4522,#d9b25f)}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .shot:hover{transform:scale(1.03)}
+
+  /* TEAM */
+  .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin-top:34px}
+  .member{text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:26px 18px;transition:.3s}
+  .member:hover{box-shadow:var(--shadow);transform:translateY(-6px)}
+  .avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--gold),var(--gold-2));display:grid;place-items:center;font-size:2.4rem;font-family:'Amiri',serif;color:var(--deep);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--gold-2);overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .member h3{color:var(--brown);font-size:1.1rem}
+  .member span{color:var(--muted);font-size:.9rem}
+
+  /* JOIN */
+  .join{background:linear-gradient(135deg,#2c1d10,#5a3a1e);color:#fff}
+  .join .title{color:#fff}
+  .join .lead{color:rgba(255,255,255,.8)}
+  .join-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  form{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:28px;display:grid;gap:14px}
+  input,select,textarea{width:100%;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);font-family:inherit;font-size:1rem;color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--gold-2)}
+  .contact-list{list-style:none;display:grid;gap:14px;margin-top:20px}
+  .contact-list li{display:flex;gap:12px;align-items:center}
+  .contact-list a:hover{color:var(--gold-2)}
+  .form-note{font-size:.88rem;opacity:.8;min-height:1.4em}
+
+  footer{background:#1d1309;color:rgba(255,255,255,.75);text-align:center;padding:30px 0;font-size:.95rem}
+  footer b{color:var(--gold-2)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:.8s}
+  .reveal.show{opacity:1;transform:none}
+
+  #toTop{position:fixed;bottom:22px;left:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:var(--deep);font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+  #toTop.on{opacity:1;pointer-events:auto}
+
+  @media(max-width:860px){
+    .burger{display:block}
+    nav{position:fixed;inset:72px 0 auto 0;background:var(--paper);box-shadow:0 12px 24px rgba(0,0,0,.15);max-height:0;overflow:hidden;transition:.4s}
+    nav.open{max-height:420px}
+    nav ul{flex-direction:column;gap:0;padding:10px 0}
+    nav a{color:var(--ink)!important;display:block;padding:12px 6%}
+    .about-grid,.join-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="container nav">
+    <a href="#home" class="brand">
+      <span class="logo">م</span>
+      <span>أسرة الجمعية التاريخية<small>كلية الآداب - جامعة المنصورة</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#about">عن الأسرة</a></li>
+        <li><a href="#activities">أنشطتنا</a></li>
+        <li><a href="#timeline">فعالياتنا</a></li>
+        <li><a href="#gallery">معرض الصور</a></li>
+        <li><a href="#team">فريق العمل</a></li>
+        <li><a href="#join">انضم إلينا</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <span class="badge">كلية الآداب • جامعة المنصورة</span>
+    <h1>أسرة <span>الجمعية التاريخية</span></h1>
+    <p>نقرأ التاريخ لنفهم الحاضر ونصنع المستقبل. مساحة طلابية تجمع محبي التاريخ والحضارة في رحلات وندوات وورش ومسابقات تُنمّي المعرفة وتصنع الأثر.</p>
+    <div class="btns">
+      <a href="#join" class="btn btn-gold">انضم إلينا الآن</a>
+      <a href="#activities" class="btn btn-line">اكتشف أنشطتنا</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="150">0</b><span>عضو</span></div>
+      <div class="stat"><b data-count="40">0</b><span>فعالية</span></div>
+      <div class="stat"><b data-count="12">0</b><span>رحلة أثرية</span></div>
+      <div class="stat"><b data-count="8">0</b><span>سنوات من العطاء</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <span class="eyebrow">من نحن</span>
+      <h2 class="title">أسرة طلابية تحب التاريخ وتصنعه</h2>
+      <div class="divider"></div>
+      <p class="lead">أسرة الجمعية التاريخية هي أسرة طلابية بكلية الآداب جامعة المنصورة، تهدف إلى إحياء الوعي بالتاريخ المصري والعربي والعالمي، وتنمية مهارات الطلاب البحثية والثقافية، وبناء جيل يعتز بهويته وحضارته.</p>
+      <div class="pillars">
+        <div class="pillar"><i>🎯</i><div><h4>رسالتنا</h4><p>نشر الثقافة التاريخية وربط الطلاب بتراثهم عبر أنشطة ممتعة وهادفة.</p></div></div>
+        <div class="pillar"><i>👁️</i><div><h4>رؤيتنا</h4><p>أن نكون الأسرة الطلابية الأبرز في تنمية الوعي التاريخي والثقافي بالجامعة.</p></div></div>
+        <div class="pillar"><i>💎</i><div><h4>قيمنا</h4><p>الأمانة العلمية، العمل الجماعي، الانتماء، والإبداع.</p></div></div>
+      </div>
+    </div>
+    <div class="about-card reveal">
+      <h3>كلمة رئيس الأسرة</h3>
+      <p style="color:var(--muted)">اكتب هنا كلمة قصيرة من رئيس الأسرة ترحّب فيها بالزوار وتشرح أهداف الأسرة وخططها للعام الدراسي الحالي.</p>
+      <p style="margin-top:14px;font-weight:700;color:var(--brown)">— اسم رئيس الأسرة</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="alt" id="activities">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">ماذا نقدم؟</span>
+      <h2 class="title">أنشطتنا</h2>
+      <div class="divider"></div>
+      <p class="lead">مجموعة متنوعة من الأنشطة التي تناسب كل طالب يهتم بالتاريخ والحضارة.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal"><div class="ic">🏛️</div><h3>رحلات أثرية</h3><p>زيارات ميدانية للمتاحف والمواقع الأثرية والتاريخية مع شرح من متخصصين.</p></article>
+      <article class="card reveal"><div class="ic">🎤</div><h3>ندوات ومحاضرات</h3><p>لقاءات مع أساتذة وباحثين لمناقشة قضايا ومحطات تاريخية مهمة.</p></article>
+      <article class="card reveal"><div class="ic">🧠</div><h3>مسابقات ثقافية</h3><p>مسابقات في التاريخ والحضارة بجوائز تشجيعية تنمّي روح التنافس.</p></article>
+      <article class="card reveal"><div class="ic">📜</div><h3>ورش بحثية</h3><p>تدريب على كتابة الأبحاث والتوثيق العلمي ومنهجية البحث التاريخي.</p></article>
+      <article class="card reveal"><div class="ic">🎭</div><h3>عروض وتمثيل تاريخي</h3><p>إعادة تجسيد مشاهد وشخصيات تاريخية بشكل فني مبتكر.</p></article>
+      <article class="card reveal"><div class="ic">🤝</div><h3>خدمة مجتمعية</h3><p>مبادرات توعوية لنشر الثقافة التاريخية بين طلاب المدارس والمجتمع المحيط.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">محطات</span>
+      <h2 class="title">فعالياتنا ومحطات الأسرة</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline" id="tl"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="alt" id="gallery">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">لحظات لا تُنسى</span>
+      <h2 class="title">معرض الصور</h2>
+      <div class="divider"></div>
+      <p class="lead">ضع صور فعالياتكم داخل مجلد <b>images</b> ثم عدّل أسماء الملفات في قائمة الصور بآخر الصفحة.</p>
+    </div>
+    <div class="gallery" id="gal"></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">من يقف خلف الأسرة</span>
+      <h2 class="title">فريق العمل</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="team" id="tm"></div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="container join-grid">
+    <div class="reveal">
+      <span class="eyebrow">كن جزءًا منا</span>
+      <h2 class="title">انضم إلى الأسرة</h2>
+      <div class="divider"></div>
+      <p class="lead">سجّل بياناتك وسيتواصل معك أحد أعضاء الأسرة. الباب مفتوح لكل طلاب الكلية.</p>
+      <ul class="contact-list">
+        <li>📍 كلية الآداب - جامعة المنصورة</li>
+        <li>💬 <a id="waLink" href="#" target="_blank" rel="noopener">واتساب الأسرة</a></li>
+        <li>📘 <a id="fbLink" href="#" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></li>
+        <li>📷 <a id="igLink" href="#" target="_blank" rel="noopener">إنستجرام</a></li>
+      </ul>
+    </div>
+    <form id="joinForm" class="reveal">
+      <input type="text" id="fName" placeholder="الاسم بالكامل" required>
+      <input type="tel" id="fPhone" placeholder="رقم الموبايل" required>
+      <select id="fYear" required>
+        <option value="">الفرقة الدراسية</option>
+        <option>الأولى</option><option>الثانية</option><option>الثالثة</option><option>الرابعة</option>
+      </select>
+      <input type="text" id="fDept" placeholder="القسم">
+      <textarea id="fMsg" placeholder="ما الذي تتمنى أن تشارك فيه؟"></textarea>
+      <button class="btn btn-gold" type="submit">أرسل طلب الانضمام</button>
+      <p class="form-note" id="note">سيتم فتح واتساب برسالة جاهزة بطلبك.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © <span id="yr"></span> <b>أسرة الجمعية التاريخية</b> — كلية الآداب، جامعة المنصورة. جميع الحقوق محفوظة.
+  </div>
+</footer>
+<button id="toTop" aria-label="للأعلى">↑</button>
+
+<script>
+/* ==========================================================
+   ✏️ عدّل بيانات الأسرة من هنا فقط (بدون ما تلمس باقي الكود)
+   ========================================================== */
+const CONFIG = {
+  whatsapp: "201027214711",                 // رقم واتساب بصيغة دولية بدون + أو أصفار (مثال: 2010xxxxxxxx)
+  facebook: "https://www.facebook.com/share/1FtNs8xkTt/?mibextid=wwXIfr",        // ضع رابط صفحتكم
+  instagram: "https://instagram.com/",      // ضع رابط حسابكم
+
+  events: [   // الفعاليات (التاريخ - العنوان - الوصف)
+    { date: "نوفمبر 2026", title: "رحلة إلى المتحف القومي بالمنصورة", text: "جولة تعريفية في قاعات المتحف مع شرح تاريخي مبسط." },
+    { date: "أكتوبر 2026", title: "ندوة: دور الجمعية في حفظ التراث", text: "بحضور نخبة من أساتذة قسم التاريخ." },
+    { date: "سبتمبر 2026", title: "حفل استقبال الأعضاء الجدد", text: "تعريف بالأسرة وأنشطتها وتوزيع الأعضاء على اللجان." }
+  ],
+
+  photos: [   // ضع صورك في مجلد images واكتب أسماءها هنا (اتركها فارغة "" لإظهار لون بديل)
+    { src: "", caption: "رحلة المتحف" },
+    { src: "", caption: "ندوة الأسرة" },
+    { src: "", caption: "حفل الاستقبال" },
+    { src: "", caption: "ورشة بحثية" },
+    { src: "", caption: "مسابقة ثقافية" },
+  ],
+
+  team: [     // فريق العمل (الاسم - المنصب - صورة اختيارية)
+    { name: "مجدي مجاهد", role: "رئيس الأسرة", img: "" },
+    { name: "اسم نائب الرئيس", role: "نائب الرئيس", img: "" },
+    { name: "اسم أمين الصندوق", role: "أمين الصندوق", img: "" },
+    { name: "اسم مسؤول الإعلام", role: "لجنة الإعلام", img: "" },
+    { name: "اسم مسؤول الأنشطة", role: "لجنة الأنشطة", img: "" },
+    { name: "اسم مسؤول الرحلات", role: "لجنة الرحلات", img: "" },
+    { name: "Mahmoud Zaki mahmoud", role: "لجنة التكنولوجيا", img: "" }
+  ],
+};
+/* ========================================================== */
+
+const $ = s => document.querySelector(s);
+
+// الأقسام الديناميكية
+$('#tl').innerHTML = CONFIG.events.map(e =>
+  `<div class="t-item reveal"><time>${e.date}</time><h3>${e.title}</h3><p>${e.text}</p></div>`).join('');
+
+$('#gal').innerHTML = CONFIG.photos.map(p =>
+  `<div class="shot reveal">${p.src ? `<img src="${p.src}" alt="${p.caption}" loading="lazy">` : ''}<span style="position:relative;text-shadow:0 2px 8px rgba(0,0,0,.5)">${p.caption}</span></div>`).join('');
+
+$('#tm').innerHTML = CONFIG.team.map(m =>
+  `<div class="member reveal"><div class="avatar">${m.img ? `<img src="${m.img}" alt="${m.name}">` : m.name.trim().charAt(0)}</div><h3>${m.name}</h3><span>${m.role}</span></div>`).join('');
+
+$('#waLink').href = "https://wa.me/" + CONFIG.whatsapp;
+$('#fbLink').href = CONFIG.facebook;
+$('#igLink').href = CONFIG.instagram;
+$('#yr').textContent = new Date().getFullYear();
+
+// الهيدر والقائمة
+const hdr = $('#hdr'), toTop = $('#toTop');
+addEventListener('scroll', () => {
+  hdr.classList.toggle('scrolled', scrollY > 40);
+  toTop.classList.toggle('on', scrollY > 500);
+});
+hdr.classList.toggle('scrolled', scrollY > 40);
+$('#burger').onclick = () => $('#nav').classList.toggle('open');
+document.querySelectorAll('nav a').forEach(a => a.onclick = () => $('#nav').classList.remove('open'));
+toTop.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+
+// ظهور العناصر عند التمرير
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// عدّاد الأرقام
+document.querySelectorAll('[data-count]').forEach(el => {
+  const end = +el.dataset.count; let n = 0;
+  const step = Math.max(1, Math.ceil(end / 60));
+  const t = setInterval(() => { n += step; if (n >= end) { n = end; clearInterval(t); } el.textContent = n + '+'; }, 30);
+});
+
+// نموذج الانضمام -> واتساب
+$('#joinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = `طلب انضمام لأسرة الجمعية التاريخية%0Aالاسم: ${encodeURIComponent($('#fName').value)}%0Aالموبايل: ${encodeURIComponent($('#fPhone').value)}%0Aالفرقة: ${encodeURIComponent($('#fYear').value)}%0Aالقسم: ${encodeURIComponent($('#fDept').value)}%0Aملاحظات: ${encodeURIComponent($('#fMsg').value)}`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${msg}`, '_blank');
+  $('#note').textContent = 'تم تجهيز رسالتك، أرسلها من واتساب لإتمام الطلب ✅';
+});
+</script>
+</body>
+</html>
